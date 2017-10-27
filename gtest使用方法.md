@@ -7,5 +7,24 @@ https://github.com/google/googletest/releases
 将源码包上传到linux上，解压后进入googletest文件夹，执行以下命令，生成gtest-all.o文件：   
 g++ -isystem ./include -I./ -pthread -c src/gtest-all.cc   
 执行以下命令，生成libgtest.a文件：   
-ar -rv libgtest.a gtest-all.o
+ar -rv libgtest.a gtest-all.o   
 这样，生成的静态库libgtest.a和googletest的include文件夹，就成为我们后续使用时，编译依赖的库文件
+# **gtest的基本用法**
+gtest作为一款C++单元测试框架，最主要的当然是其C++单元测试的能力。下面举例说明。   
+假设有这样一个被测类，CDemo，是一个最简单的数学运算器，其定义如下：   
+```C++
+class Demo
+{
+        public:
+                Demo(int a, int b):
+                        a_(a), b_(b) {}
+                int add() {return a_ + b_;}
+                int sub() {return a_ - b_;}
+                int mul() {return a_ * b_;}
+                int div() {return a_ / b_;}
+        private:
+                int a_;
+                int b_;
+};
+```
+说这个被测类简单，是因为在函数的实现十分简单，没有考虑任何异常，比如被除数为0。
