@@ -10,7 +10,7 @@ g++ -isystem ./include -I./ -pthread -c src/gtest-all.cc
 ar -rv libgtest.a gtest-all.o   
 这样，生成的静态库libgtest.a和googletest的include文件夹，就成为我们后续使用时，编译依赖的库文件
 # **gtest的基本用法**
-gtest作为一款C++单元测试框架，最主要的当然是其C++单元测试的能力。下面举例说明。   
+gtest作为一款C++单元测试框架，最主要的当然是其C++单元测试的能力。下面举例说明（基于cygwin平台）。   
 假设有这样一个被测类，CDemo，是一个最简单的数学运算器，其定义如下：   
 ```C++
 class CDemo
@@ -30,43 +30,43 @@ class CDemo
 说这个被测类简单，是因为在函数的实现十分简单，没有考虑任何异常，比如被除数为0，这也正是需要被测试的原因。   
 简化起见，我们将被测类和测试类放在同一个文件中，比如test.cpp，其放在src文件夹下，将googletest中的include和libgtst.a拷贝至和src同级的位置，如下图的树状结构：   
 ```text
-$ tree   
-.   
-├── include   
-│   └── gtest   
-│       ├── gtest.h   
-│       ├── gtest_pred_impl.h   
-│       ├── gtest_prod.h   
-│       ├── gtest-death-test.h   
-│       ├── gtest-message.h   
-│       ├── gtest-param-test.h   
-│       ├── gtest-param-test.h.pump   
-│       ├── gtest-printers.h   
-│       ├── gtest-spi.h   
-│       ├── gtest-test-part.h   
-│       ├── gtest-typed-test.h   
-│       └── internal   
-│           ├── custom   
-│           │   ├── gtest.h   
-│           │   ├── gtest-port.h   
-│           │   └── gtest-printers.h   
-│           ├── gtest-death-test-internal.h   
-│           ├── gtest-filepath.h   
-│           ├── gtest-internal.h   
-│           ├── gtest-linked_ptr.h   
-│           ├── gtest-param-util.h   
-│           ├── gtest-param-util-generated.h   
-│           ├── gtest-param-util-generated.h.pump   
-│           ├── gtest-port.h   
-│           ├── gtest-port-arch.h   
-│           ├── gtest-string.h   
-│           ├── gtest-tuple.h   
-│           ├── gtest-tuple.h.pump   
-│           ├── gtest-type-util.h   
-│           └── gtest-type-util.h.pump   
-├── libgtest.a   
-└── src   
-    └── test.cpp   
+$ tree
+.
+├── include
+│   └── gtest
+│       ├── gtest.h
+│       ├── gtest_pred_impl.h
+│       ├── gtest_prod.h
+│       ├── gtest-death-test.h
+│       ├── gtest-message.h
+│       ├── gtest-param-test.h
+│       ├── gtest-param-test.h.pump
+│       ├── gtest-printers.h
+│       ├── gtest-spi.h
+│       ├── gtest-test-part.h
+│       ├── gtest-typed-test.h
+│       └── internal
+│           ├── custom
+│           │   ├── gtest.h
+│           │   ├── gtest-port.h
+│           │   └── gtest-printers.h
+│           ├── gtest-death-test-internal.h
+│           ├── gtest-filepath.h
+│           ├── gtest-internal.h
+│           ├── gtest-linked_ptr.h
+│           ├── gtest-param-util.h
+│           ├── gtest-param-util-generated.h
+│           ├── gtest-param-util-generated.h.pump
+│           ├── gtest-port.h
+│           ├── gtest-port-arch.h
+│           ├── gtest-string.h
+│           ├── gtest-tuple.h
+│           ├── gtest-tuple.h.pump
+│           ├── gtest-type-util.h
+│           └── gtest-type-util.h.pump
+├── libgtest.a
+└── src
+    └── test.cpp
 ```
 完整的test.cpp内容：   
 ```C++
