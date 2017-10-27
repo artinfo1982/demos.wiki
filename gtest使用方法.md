@@ -128,4 +128,78 @@ leave Test1
 [==========] 1 test from 1 test case ran. (2 ms total)
 [  PASSED  ] 1 test.
 ```
+这样就完成了一个最简单的单元测试用例执行。   
+进一步，gtest还可以让我们自定义setup、teardown。setup、teardown的意义在于，setup会在用例执行前执行，通常做一些数据预置的事情，teardown会在用例执行之后或者用例执行过程中出错而执行，通常做一些数据清理的事情，避免用例之间数据干扰。   
+gtest的自定义setup、teardown，在测试类中进行。用上面的例子，将CDemoTest改造一下：   
+```C++
+class CDemoTest :
+        public testing::Test
+{
+        protected:
+                virtual void SetUp()
+                {
+                        cout << "setup" << endl;
+                }
+                virtual void TearDown()
+                {
+                        cout << "teardwon" << endl;
+                }
+};
+```
+重新编译执行后的结果：   
+```text
+$ ./test.exe
+[==========] Running 1 test from 1 test case.
+[----------] Global test environment set-up.
+[----------] 1 test from CDemoTest
+[ RUN      ] CDemoTest.Test1
+setup
+enter Test1
+leave Test1
+teardwon
+[       OK ] CDemoTest.Test1 (0 ms)
+[----------] 1 test from CDemoTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test case ran. (1 ms total)
+[  PASSED  ] 1 test.
+```
+可见用例正常执行时，依次执行了setup、case、teardown。  
+那如果用例执行失败了，teardown是否会执行呢，答案是肯定的。我们把测试用例改造下，其他不变：   
+```C++
+TEST_F(CDemoTest, Test1)
+{
+        cout << "enter Test1" << endl;
+        CDemo d(8, 4);
+        ASSERT_EQ(12, d.add());
+        ASSERT_EQ(2, d.sub());
+        ASSERT_EQ(32, d.mul());
+        cout << "leave Test1" << endl;
+}
+```
+重新编译后执行结果：   
+```text
+$ ./test.exe
+[==========] Running 1 test from 1 test case.
+[----------] Global test environment set-up.
+[----------] 1 test from CDemoTest
+[ RUN      ] CDemoTest.Test1
+setup
+enter Test1
+test.cpp:40: Failure
+      Expected: 2
+To be equal to: d.sub()
+      Which is: 4
+teardwon
+[  FAILED  ] CDemoTest.Test1 (0 ms)
+[----------] 1 test from CDemoTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test case ran. (1 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] CDemoTest.Test1
+
+ 1 FAILED TEST
+```
 未完待续
