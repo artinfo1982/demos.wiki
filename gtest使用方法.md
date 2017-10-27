@@ -29,6 +29,7 @@ class CDemo
 ```
 说这个被测类简单，是因为在函数的实现十分简单，没有考虑任何异常，比如被除数为0，这也正是需要被测试的原因。   
 简化起见，我们将被测类和测试类放在同一个文件中，比如test.cpp，其放在src文件夹下，将googletest中的include和libgtst.a拷贝至和src同级的位置，如下图的树状结构：   
+```text
 $ tree   
 .   
 ├── include   
@@ -66,6 +67,7 @@ $ tree
 ├── libgtest.a   
 └── src   
     └── test.cpp   
+```
 完整的test.cpp内容：   
 ```C++
 #include <iostream>
@@ -107,5 +109,23 @@ int main(int argc, char **argv)
         testing::InitGoogleTest(&argc, argv);  //初始化gtest
         return RUN_ALL_TESTS();  //跑所有的单元测试用例
 }
+```
+在test.cpp所在目录，执行以下命令编译：   
+g++ test.cpp -I../include ../libgtest.a -o test   
+执行编译出的文件后的结果：   
+```text
+$ ./test.exe
+[==========] Running 1 test from 1 test case.
+[----------] Global test environment set-up.
+[----------] 1 test from CDemoTest
+[ RUN      ] CDemoTest.Test1
+enter Test1
+leave Test1
+[       OK ] CDemoTest.Test1 (0 ms)
+[----------] 1 test from CDemoTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test case ran. (2 ms total)
+[  PASSED  ] 1 test.
 ```
 未完待续
