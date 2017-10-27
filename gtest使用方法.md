@@ -340,4 +340,16 @@ class GTEST_TEST_CLASS_NAME_(test_case_name, test_name) : public parent_class {\
         new ::testing::internal::TestFactoryImpl<\
             GTEST_TEST_CLASS_NAME_(test_case_name, test_name)>);\
 ```
+从两者的定义可以看出，差别在第一个参数上。TEST的第一个参数仅仅是个测试用例的名字，而TEST_F的第一个参数是fixture（意思是测试中依赖的数据和条件等，一般是类）。TEST一般用在简单测试上，比如没有类，仅仅针对某个或某些函数测试，而TEST_F一般用在测试class等复杂数据结构上，因为被测的class可以在测试类中一次生成，供很多用例共享其数据，这是TEST无法办到的。   
+### 3)多种断言
+gtest断言的介绍在这个文章里有详细的描述，此处引用：   
+http://blog.csdn.net/acaiwlj/article/details/49329477
+# **gtest的高级用法**
+gtest是一款单元测试框架，但它不仅仅可以做单元测试，还可以做复杂的比如功能、性能、可靠性等测试。   
+比如rest api功能测试，就完全可以用gtest+curl来完成，下面分步说明。   
+### 1)curl的获取
+curl是一款强大的http消息收发工具，可以在linux、windows等平台运行，linux的很常见，不多说，windows的，可以在cygwin中安装。
+### 2)用例设计思路
+在每个测试用例里构造不同的参数，用curl发送，并检查回响是否正确。curl通过c程序调用，返回的结果（比如json），在python中进行校验。
+### 3)用例实现举例
 未完待续
