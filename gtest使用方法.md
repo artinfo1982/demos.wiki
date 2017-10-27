@@ -285,4 +285,20 @@ To be equal to: d.mul()
 
  1 FAILED TEST
 ```
-可见，失败的用例标记了出来，没有影响后续用例的执行。
+可见，失败的用例标记了出来，没有影响后续用例的执行。   
+下面我们就几个比较重要的知识点进行讲解：   
+### 1)namespace testing
+testing是一个名字空间，定义在gtest.h中，里面包含了一些类的定义，摘抄如下：   
+```C++
+namespace testing
+{
+        ......
+        class Test;
+        class TestCase;
+        class TestInfo;
+        class UnitTest;
+        ......
+}
+```
+### 2)TEST宏和TEST_F宏的区别
+testing是一个名字空间，定义在gt
