@@ -66,4 +66,46 @@ $ tree
 ├── libgtest.a   
 └── src   
     └── test.cpp   
+完整的test.cpp内容：   
+```C++
+#include <iostream>
+#include "gtest/gtest.h" //必须包含这个才能使用gtest
+
+using namespace std;
+using namespace testing;  //引用gtest的名字空间testing
+
+class CDemo
+{
+        public:
+                CDemo(int a, int b):
+                        a_(a), b_(b) {}
+                int add() {return a_ + b_;}
+                int sub() {return a_ - b_;}
+                int mul() {return a_ * b_;}
+                int div() {return a_ / b_;}
+        private:
+                int a_;
+                int b_;
+};
+
+//测试类，命名规则是被测类Test，先简化，里面可以什么也不写
+class CDemoTest :
+        public testing::Test
+{
+};
+
+TEST_F(CDemoTest, Test1)  //TEST_F是一个宏，后面会说明
+{
+        cout << "enter Test1" << endl;
+        CDemo d(8, 4);
+        ASSERT_EQ(12, d.add());  //断言，此处是判断是否相等，其余的断言类型在后面会介绍
+        cout << "leave Test1" << endl;
+}
+
+int main(int argc, char **argv)
+{
+        testing::InitGoogleTest(&argc, argv);  //初始化gtest
+        return RUN_ALL_TESTS();  //跑所有的单元测试用例
+}
+```
 未完待续
