@@ -130,7 +130,7 @@ leave Test1
 ```
 这样就完成了一个最简单的单元测试用例执行。   
 进一步，gtest还可以让我们自定义setup、teardown。setup、teardown的意义在于，setup会在用例执行前执行，通常做一些数据预置的事情，teardown会在用例执行之后或者用例执行过程中出错而执行，通常做一些数据清理的事情，避免用例之间数据干扰。   
-gtest的自定义setup、teardown，在测试类中进行。用上面的例子，将CDemoTest改造一下：   
+gtest的自定义setup、teardown，在测试类中进行。用上面的例子，将CDemoTest改造一下（简化起见，仅用打印）：   
 ```C++
 class CDemoTest :
         public testing::Test
@@ -172,7 +172,7 @@ TEST_F(CDemoTest, Test1)
         cout << "enter Test1" << endl;
         CDemo d(8, 4);
         ASSERT_EQ(12, d.add());
-        ASSERT_EQ(2, d.sub());
+        ASSERT_EQ(2, d.sub());  //这一句会出错，预期下一句不会执行
         ASSERT_EQ(32, d.mul());
         cout << "leave Test1" << endl;
 }
@@ -202,4 +202,87 @@ teardwon
 
  1 FAILED TEST
 ```
-未完待续
+可见用例执行过程中出了错，后续的用例步骤不会执行，但teardown是一定会执行的。   
+再进一步，这只是一个用例，要是多个用例呢，请看下面的例子，我们构造四个用例，分别进行加减乘除的测试，简化起见，后续都去掉自定义的setup、teardwon，先看4个用例都成功的情况：   
+```C++
+TEST_F(CDemoTest, Add)
+{
+        CDemo d(8, 4);
+        ASSERT_EQ(12, d.add());
+}
+
+TEST_F(CDemoTest, Sub)
+{
+        CDemo d(8, 4);
+        ASSERT_EQ(4, d.sub());
+}
+
+TEST_F(CDemoTest, Mul)
+{
+        CDemo d(8, 4);
+        ASSERT_EQ(32, d.mul());
+}
+
+TEST_F(CDemoTest, Div)
+{
+        CDemo d(8, 4);
+        ASSERT_EQ(2, d.div());
+}
+```
+重新编译后，执行结果如下：   
+```text
+$ ./test.exe
+[==========] Running 4 tests from 1 test case.
+[----------] Global test environment set-up.
+[----------] 4 tests from CDemoTest
+[ RUN      ] CDemoTest.Add
+[       OK ] CDemoTest.Add (0 ms)
+[ RUN      ] CDemoTest.Sub
+[       OK ] CDemoTest.Sub (0 ms)
+[ RUN      ] CDemoTest.Mul
+[       OK ] CDemoTest.Mul (0 ms)
+[ RUN      ] CDemoTest.Div
+[       OK ] CDemoTest.Div (0 ms)
+[----------] 4 tests from CDemoTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 4 tests from 1 test case ran. (0 ms total)
+[  PASSED  ] 4 tests.
+```
+可见4个用例都顺次执行成功，那如果中间某个用例执行失败呢，会不会影响其他用例的执行呢，答案是否定的。我们故意将乘法的用例出错：   
+```C++
+TEST_F(CDemoTest, Mul)
+{
+        CDemo d(8, 4);
+        ASSERT_EQ(30, d.mul());
+}
+```
+重新编译后执行：   
+```text
+$ ./test.exe
+[==========] Running 4 tests from 1 test case.
+[----------] Global test environment set-up.
+[----------] 4 tests from CDemoTest
+[ RUN      ] CDemoTest.Add
+[       OK ] CDemoTest.Add (0 ms)
+[ RUN      ] CDemoTest.Sub
+[       OK ] CDemoTest.Sub (0 ms)
+[ RUN      ] CDemoTest.Mul
+test.cpp:41: Failure
+      Expected: 30
+To be equal to: d.mul()
+      Which is: 32
+[  FAILED  ] CDemoTest.Mul (0 ms)
+[ RUN      ] CDemoTest.Div
+[       OK ] CDemoTest.Div (0 ms)
+[----------] 4 tests from CDemoTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 4 tests from 1 test case ran. (1 ms total)
+[  PASSED  ] 3 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] CDemoTest.Mul
+
+ 1 FAILED TEST
+```
+可见，失败的用例标记了出来，没有影响后续用例的执行。
