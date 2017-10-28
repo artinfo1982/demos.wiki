@@ -345,11 +345,65 @@ class GTEST_TEST_CLASS_NAME_(test_case_name, test_name) : public parent_class {\
 gtest断言的介绍在这个文章里有详细的描述，此处引用：   
 http://blog.csdn.net/acaiwlj/article/details/49329477
 # **gtest的高级用法**
-gtest是一款单元测试框架，但它不仅仅可以做单元测试，还可以做复杂的比如功能、性能、可靠性等测试。   
-比如rest api功能测试，就完全可以用gtest+curl来完成，下面分步说明。   
-### 1)curl的获取
-curl是一款强大的http消息收发工具，可以在linux、windows等平台运行，linux的很常见，不多说，windows的，可以在cygwin中安装。
-### 2)用例设计思路
-在每个测试用例里构造不同的参数，用curl发送，并检查回响是否正确。curl通过c程序调用，返回的结果（比如json），在python中进行校验。
-### 3)用例实现举例
-未完待续
+gtest是一款单元测试框架，但它不仅仅可以做单元测试，还可以做复杂的比如功能、性能、可靠性等测试，可以用C调用shell来完成，下面分步说明。   
+### 1)用例设计思路
+用例中C调用shell脚本，外部由gtest框架统一进行用例调度
+### 2)用例实现举例
+将test.cpp改写一下，主要实现C调用shell程序的函数：   
+```C++
+#include <iostream>
+#include <stdio.h>
+#include "gtest/gtest.h"
+
+#define BUF_SIZE 64
+
+using namespace std;
+using namespace testing;
+
+int execCmd(const char *cmd)
+{
+        int result = 1;
+        FILE *fstream = NULL;
+        char *buf = (char *)malloc(BUF_SIZE * sizeof(char));
+        memset(buf, 0x0, BUF_SIZE);
+        if (NULL == (fstream = popen(cmd, "r")))
+        {
+                perror("popen");
+                free(buf);
+                buf = NULL;
+                return 1;
+        }
+        while (NULL != fgets(buf, BUF_SIZE, fstream)) {}
+        result = atoi(buf);
+        pclose(fstream);
+        free(buf);
+        buf = NULL;
+        return result;
+}
+
+TEST(Demo, Test1)
+{
+        ASSERT_EQ(0, execCmd("/home/cd/a.sh"));
+}
+
+int main(int argc, char **argv)
+{
+        testing::InitGoogleTest(&argc, argv);
+        return RUN_ALL_TESTS();
+}
+```
+编译好后，在/home/cd下面创建一个名为a.sh的脚本，内容如下（最简单的形式）：   
+```shell
+#! /bin/bash
+
+function demo()
+{
+        date > /dev/null
+        return 0
+}
+
+demo
+
+echo -n "0"
+```
+细心的同学会发现，在实现的C调用shell的函数代码中，定义的缓冲区宏大小仅仅64字节，这就要求我们满足一个约定，所有的业务逻辑，都由强大的shell来完成，最终shell的输出要求非常简单，不是0就是1，用以gtest的断言。
