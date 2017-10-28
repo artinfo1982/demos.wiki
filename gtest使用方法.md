@@ -406,4 +406,31 @@ demo
 
 echo -n "0"
 ```
-细心的同学会发现，在实现的C调用shell的函数代码中，定义的缓冲区宏大小仅仅64字节，这就要求我们满足一个约定，所有的业务逻辑，都由强大的shell来完成，最终shell的输出要求非常简单，不是0就是1，用以gtest的断言。
+细心的同学会发现，在实现的C调用shell的函数代码中，定义的缓冲区宏大小仅仅64字节，这就要求我们满足一个约定，所有的业务逻辑，都由强大的shell来完成，最终shell的输出要求非常简单，不是0就是1，用以gtest的断言。   
+运行结果如下：   
+```text
+$ ./test.exe
+[==========] Running 1 test from 1 test case.
+[----------] Global test environment set-up.
+[----------] 1 test from Demo
+[ RUN      ] Demo.Test1
+[       OK ] Demo.Test1 (60 ms)
+[----------] 1 test from Demo (61 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test case ran. (62 ms total)
+[  PASSED  ] 1 test.
+```
+### 3)批量跑用例时的结果报表
+gtest采用xml来记录批量跑用例的结果，只需要在执行命令后面加上--gtest_output=xml:d:\a.xml即可。生成的xml报告文件内容示例：   
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="1" failures="0" disabled="0" errors="0" timestamp="2017-10-28T19:08:51" time="0.058" name="AllTests">
+  <testsuite name="Demo" tests="1" failures="0" disabled="0" errors="0" time="0.058">
+    <testcase name="Test1" status="run" time="0.057" classname="Demo" />
+  </testsuite>
+</testsuites>
+```
+### 4)重复跑用例
+gtest提供--gtest_repeat=[COUNT]参数来实现重复跑case的能力。   
+【END】
