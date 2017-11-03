@@ -14,3 +14,19 @@ nginx的编译步骤，都是./configrue XXX && make && make install，其中XXX
 ```text
 ./configure --prefix=/opt/nginx --sbin-path=/opt/nginx/bin --conf-path=/opt/nginx/conf --error-log-path=/opt/nginx/log --pid-path=/opt/nginx/pid --lock-path=/opt/nginx/lock --with-http_ssl_module --without-mail_pop3_module --without-mail_imap_module --without-mail_smtp_module --with-pcre=/pcrePath --with-zlib=/zlibPath --with-openssl=/opensslPath
 ```
+configure完成之后，make && make install即可。
+# **nginx添加echo模块**
+echo模块，可以实现当请求来临时，返回任何你想返回的字符串。   
+下载echo-nginx-module，下载路径：   
+https://github.com/openresty/echo-nginx-module/releases   
+将下载的源代码包上传到linux，解压后，重新按照第一章节中的方法编译安装nginx，只是在configure的最后，添加 --add-module=/echo模块源代码路径（方便起见，以已经安装了zlib、pcre、openssl的环境为例）：   
+```text
+./configure --prefix=/opt/nginx --sbin-path=/opt/nginx/bin --conf-path=/opt/nginx/conf --error-log-path=/opt/nginx/log --pid-path=/opt/nginx/pid --lock-path=/opt/nginx/lock --with-http_ssl_module --without-mail_pop3_module --without-mail_imap_module --without-mail_smtp_module --with-pcre --add-module=/opt/echo-nginx-module-0.61
+```
+# **nginx添加lua模块**
+lua模块，可以在nginx.conf中实现编程，比如可以实现当请求来临时，解析请求的URL、body，根据不同的参数选择不同的响应。   
+下载ngx_devel_kit，下载路径：   
+https://github.com/simpl/ngx_devel_kit/releases   
+下载lua-nginx-module，下载路径：   
+https://github.com/openresty/lua-nginx-module/releases   
+将下载的源代码包上传到linux，解压后，
