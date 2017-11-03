@@ -5,6 +5,20 @@ nginx编译时，依赖zlib、pcre、openssl（如果需要支持HTTPS的话）�
 # debug
 #CFLAGS="$CFLAGS -g"
 ```
+如果是在Windows上编译（比如cygwin），需要将nginx源代码路径/src/os/unix/ngx_user.c中的这段中的value那行注释，改成下面的样子：   
+```C++
+ngx_int_t
+ngx_libc_crypt(ngx_pool_t *pool, u_char *key, u_char *salt, u_char **encrypted)
+{
+    char       *value;
+    size_t      len;
+    ngx_err_t   err;
+
+    //value = crypt((char *) key, (char *) salt);
+    value = (char *)salt;
+    ... ...
+}
+```
 nginx的编译步骤，都是./configrue XXX && make && make install，其中XXX表示配置参数，根据不同的选择会不同。   
 已经安装zlib、pcre、openssl的系统，configure后的参数如下：   
 ```text
