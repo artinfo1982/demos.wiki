@@ -22,11 +22,11 @@ ngx_libc_crypt(ngx_pool_t *pool, u_char *key, u_char *salt, u_char **encrypted)
 nginx的编译步骤，都是./configrue XXX && make && make install，其中XXX表示配置参数，根据不同的选择会不同。   
 已经安装zlib、pcre、openssl的系统，configure后的参数如下：   
 ```text
-./configure --prefix=/opt/nginx --sbin-path=/opt/nginx/bin --conf-path=/opt/nginx/conf --error-log-path=/opt/nginx/log --pid-path=/opt/nginx/pid --lock-path=/opt/nginx/lock --with-http_ssl_module --without-mail_pop3_module --without-mail_imap_module --without-mail_smtp_module --with-pcre
+./configure --prefix=/opt/nginx --sbin-path=/opt/nginx/bin/nginx --conf-path=/opt/nginx/conf/nginx.conf --error-log-path=/opt/nginx/log/error.log --pid-path=/opt/nginx/pid/nginx.pid --lock-path=/opt/nginx/lock/nginx.lock --with-http_ssl_module --without-mail_pop3_module --without-mail_imap_module --without-mail_smtp_module --with-pcre
 ```
 没有安装过zlib、pcre、openssl的系统，configure后的参数如下（需要分别指出zlib、pcre、openssl的源代码解压路径）：   
 ```text
-./configure --prefix=/opt/nginx --sbin-path=/opt/nginx/bin --conf-path=/opt/nginx/conf --error-log-path=/opt/nginx/log --pid-path=/opt/nginx/pid --lock-path=/opt/nginx/lock --with-http_ssl_module --without-mail_pop3_module --without-mail_imap_module --without-mail_smtp_module --with-pcre=/pcrePath --with-zlib=/zlibPath --with-openssl=/opensslPath
+./configure --prefix=/opt/nginx --sbin-path=/opt/nginx/bin/nginx --conf-path=/opt/nginx/conf/nginx.conf --error-log-path=/opt/nginx/log/error.log --pid-path=/opt/nginx/pid/nginx.pid --lock-path=/opt/nginx/lock/nginx.lock --with-http_ssl_module --without-mail_pop3_module --without-mail_imap_module --without-mail_smtp_module --with-pcre=/pcrePath --with-zlib=/zlibPath --with-openssl=/opensslPath
 ```
 configure完成之后，make && make install即可。
 # **nginx添加echo模块**
@@ -35,7 +35,7 @@ echo模块，可以实现当请求来临时，返回任何你想返回的字符�
 https://github.com/openresty/echo-nginx-module/releases   
 将下载的源代码包上传到linux，解压后，重新按照第一章节中的方法编译安装nginx，只是在configure的最后，添加--add-module=/echo模块源代码路径（方便起见，以已经安装了zlib、pcre、openssl的环境为例，下同）：   
 ```text
-./configure --prefix=/opt/nginx --sbin-path=/opt/nginx/bin --conf-path=/opt/nginx/conf --error-log-path=/opt/nginx/log --pid-path=/opt/nginx/pid --lock-path=/opt/nginx/lock --with-http_ssl_module --without-mail_pop3_module --without-mail_imap_module --without-mail_smtp_module --with-pcre --add-module=/opt/echo-nginx-module-0.61
+./configure --prefix=/opt/nginx --sbin-path=/opt/nginx/bin/nginx --conf-path=/opt/nginx/conf/nginx.conf --error-log-path=/opt/nginx/log/error.log --pid-path=/opt/nginx/pid/nginx.pid --lock-path=/opt/nginx/lock/nginx.lock --with-http_ssl_module --without-mail_pop3_module --without-mail_imap_module --without-mail_smtp_module --with-pcre --add-module=/opt/echo-nginx-module-0.61
 ```
 # **nginx添加headers_more模块**
 headers_more模块，可以实现添加、修改、清除任何响应中的HTTP Header，还可以自定义当某些HTTP Status时添加某些特定的Header。   
@@ -43,7 +43,7 @@ headers_more模块，可以实现添加、修改、清除任何响应中的HTTP 
 https://github.com/openresty/headers-more-nginx-module/releases   
 将下载的源代码包上传到linux，解压后，重新按照第一章节中的方法编译安装nginx，只是在configure的最后，添加--add-module=/headers_more模块源代码路径（合并echo模块的配置）：   
 ```text
-./configure --prefix=/opt/nginx --sbin-path=/opt/nginx/bin --conf-path=/opt/nginx/conf --error-log-path=/opt/nginx/log --pid-path=/opt/nginx/pid --lock-path=/opt/nginx/lock --with-http_ssl_module --without-mail_pop3_module --without-mail_imap_module --without-mail_smtp_module --with-pcre --add-module=/opt/echo-nginx-module-0.61 --add-module=/opt/headers-more-nginx-module-0.32
+./configure --prefix=/opt/nginx --sbin-path=/opt/nginx/bin/nginx --conf-path=/opt/nginx/conf/nginx.conf --error-log-path=/opt/nginx/log/error.log --pid-path=/opt/nginx/pid/nginx.pid --lock-path=/opt/nginx/lock/nginx.lock --with-http_ssl_module --without-mail_pop3_module --without-mail_imap_module --without-mail_smtp_module --with-pcre --add-module=/opt/echo-nginx-module-0.61 --add-module=/opt/headers-more-nginx-module-0.32
 ```
 # **nginx添加lua模块**
 lua模块，可以在nginx.conf中实现编程，比如可以实现当请求来临时，解析请求的URL、body，根据不同的参数选择不同的响应。   
@@ -53,5 +53,5 @@ https://github.com/simpl/ngx_devel_kit/releases
 https://github.com/openresty/lua-nginx-module/releases   
 将下载的上述两个源代码包上传到linux，解压后，重新按照第一章节中的方法编译安装nginx，只是在configure的最后，依次添加--add-module=/模块源代码路径（合并echo、headers_more模块的配置）：   
 ```text
-./configure --prefix=/opt/nginx --sbin-path=/opt/nginx/bin --conf-path=/opt/nginx/conf --error-log-path=/opt/nginx/log --pid-path=/opt/nginx/pid --lock-path=/opt/nginx/lock --with-http_ssl_module --without-mail_pop3_module --without-mail_imap_module --without-mail_smtp_module --with-pcre --add-module=/opt/echo-nginx-module-0.61 --add-module=/opt/headers-more-nginx-module-0.32 --add-module=/opt/ngx_devel_kit-0.3.0 --add-module=/opt/lua-nginx-module-0.10.11rc3
+./configure --prefix=/opt/nginx --sbin-path=/opt/nginx/bin/nginx --conf-path=/opt/nginx/conf/nginx.conf --error-log-path=/opt/nginx/log/error.log --pid-path=/opt/nginx/pid/nginx.pid --lock-path=/opt/nginx/lock/nginx.lock --with-http_ssl_module --without-mail_pop3_module --without-mail_imap_module --without-mail_smtp_module --with-pcre --add-module=/opt/echo-nginx-module-0.61 --add-module=/opt/headers-more-nginx-module-0.32 --add-module=/opt/ngx_devel_kit-0.3.0 --add-module=/opt/lua-nginx-module-0.10.11rc3
 ```
