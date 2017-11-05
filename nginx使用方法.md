@@ -102,6 +102,7 @@ https://github.com/openresty/lua-nginx-module/releases
 ```text
 ./configure --prefix=/opt/nginx --sbin-path=/opt/nginx/bin/nginx --conf-path=/opt/nginx/conf/nginx.conf --error-log-path=/opt/nginx/log/error.log --pid-path=/opt/nginx/pid/nginx.pid --lock-path=/opt/nginx/lock/nginx.lock --with-http_ssl_module --without-mail_pop3_module --without-mail_imap_module --without-mail_smtp_module --with-pcre --add-module=/opt/echo-nginx-module-0.61 --add-module=/opt/headers-more-nginx-module-0.32 --add-module=/opt/ngx_devel_kit-0.3.0 --add-module=/opt/lua-nginx-module-0.10.11rc3
 ```
+此外，还需要预安装luajit。   
 下面以解析请求消息体中的字段为例，讲解如何使用lua。假设请求的POST消息体是json的，比如{"test":"xxx"}，xxx为可变内容，其取值可能是dog、cat，需要根据其具体的值，决定响应的形式。   
 解析json需要用到cjson或者dkjson，由于在windows平台编译cjson会出现很多错误，所以选择dkjson来替代。dkjson的下载地址：   
 http://dkolf.de/src/dkjson-lua.fsl/home   
