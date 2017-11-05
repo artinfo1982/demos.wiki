@@ -79,6 +79,19 @@ https://github.com/openresty/headers-more-nginx-module/releases
 ```text
 ./configure --prefix=/opt/nginx --sbin-path=/opt/nginx/bin/nginx --conf-path=/opt/nginx/conf/nginx.conf --error-log-path=/opt/nginx/log/error.log --pid-path=/opt/nginx/pid/nginx.pid --lock-path=/opt/nginx/lock/nginx.lock --with-http_ssl_module --without-mail_pop3_module --without-mail_imap_module --without-mail_smtp_module --with-pcre --add-module=/opt/echo-nginx-module-0.61 --add-module=/opt/headers-more-nginx-module-0.32
 ```
+headers_more的使用方法示例，在nginx.conf中添加如下的内容：   
+```text
+location ~ ^/api/headers_more {
+	#清除header原来的值
+	more_clear_headers 'Content-Type';
+	#设置header的新值
+	more_set_headers 'Content-Type: application/json';
+	#添加自定义的header
+	more_set_headers 'Header_Test: hello';
+	#添加在某些HTTP状态码时使用的header
+	more_set_headers -s '400 404' 'Header_Err: haha';
+}
+```
 # **nginx添加lua模块**
 lua模块，可以在nginx.conf中实现编程，比如可以实现当请求来临时，解析请求的URL、body，根据不同的参数选择不同的响应。   
 下载ngx_devel_kit，下载路径：   
