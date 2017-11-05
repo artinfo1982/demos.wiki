@@ -28,7 +28,35 @@ nginx的编译步骤，都是./configrue XXX && make && make install，其中XXX
 ```text
 ./configure --prefix=/opt/nginx --sbin-path=/opt/nginx/bin/nginx --conf-path=/opt/nginx/conf/nginx.conf --error-log-path=/opt/nginx/log/error.log --pid-path=/opt/nginx/pid/nginx.pid --lock-path=/opt/nginx/lock/nginx.lock --with-http_ssl_module --without-mail_pop3_module --without-mail_imap_module --without-mail_smtp_module --with-pcre=/pcrePath --with-zlib=/zlibPath --with-openssl=/opensslPath
 ```
-configure完成之后，make && make install即可。
+configure完成之后，make && make install即可。   
+一个典型的nginx.conf如下：   
+```text
+worker_processes  1;
+
+events {
+    worker_connections  64;
+}
+
+http {
+    include       mime.types;
+    default_type  application/octet-stream;
+    access_log  off;
+    sendfile        off;
+    keepalive_timeout  60;
+    gzip  on;
+
+    server {
+        listen       50000;
+        server_name  localhost;
+        charset utf-8;
+        access_log  off;
+
+        location / {
+            alias /opt/nginx/html/index.html;
+        }
+    }
+}
+```
 # **nginx添加echo模块**
 echo模块，可以实现当请求来临时，返回任何你想返回的字符串。   
 下载echo-nginx-module，下载路径：   
