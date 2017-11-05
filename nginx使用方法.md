@@ -29,7 +29,7 @@ nginx的编译步骤，都是./configrue XXX && make && make install，其中XXX
 ./configure --prefix=/opt/nginx --sbin-path=/opt/nginx/bin/nginx --conf-path=/opt/nginx/conf/nginx.conf --error-log-path=/opt/nginx/log/error.log --pid-path=/opt/nginx/pid/nginx.pid --lock-path=/opt/nginx/lock/nginx.lock --with-http_ssl_module --without-mail_pop3_module --without-mail_imap_module --without-mail_smtp_module --with-pcre=/pcrePath --with-zlib=/zlibPath --with-openssl=/opensslPath
 ```
 configure完成之后，make && make install即可。   
-一个典型的nginx.conf如下：   
+一个典型的nginx.conf如下（windows下worker_connections最大为64）：   
 ```text
 worker_processes  1;
 
@@ -64,6 +64,12 @@ https://github.com/openresty/echo-nginx-module/releases
 将下载的源代码包上传到linux，解压后，重新按照第一章节中的方法编译安装nginx，只是在configure的最后，添加--add-module=/echo模块源代码路径（方便起见，以已经安装了zlib、pcre、openssl的环境为例，下同）：   
 ```text
 ./configure --prefix=/opt/nginx --sbin-path=/opt/nginx/bin/nginx --conf-path=/opt/nginx/conf/nginx.conf --error-log-path=/opt/nginx/log/error.log --pid-path=/opt/nginx/pid/nginx.pid --lock-path=/opt/nginx/lock/nginx.lock --with-http_ssl_module --without-mail_pop3_module --without-mail_imap_module --without-mail_smtp_module --with-pcre --add-module=/opt/echo-nginx-module-0.61
+```
+使用echo模块的功能可以在nginx.conf中这样写：   
+```text
+location ~ ^/api/test {
+        echo "{\"a\":\"1\"}";
+}
 ```
 # **nginx添加headers_more模块**
 headers_more模块，可以实现添加、修改、清除任何响应中的HTTP Header，还可以自定义当某些HTTP Status时添加某些特定的Header。   
