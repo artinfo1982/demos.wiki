@@ -109,8 +109,30 @@ http://dkolf.de/src/dkjson-lua.fsl/home
 下面是使用lua编写conf文件的例子：   
 ```text
 location ~ ^/api/lua {
-	#声明以下为lua代码块
-	content_by_lua_block {
-	 }
+        #声明以下为lua代码块
+        content_by_lua_block {
+        #指出dkjson.lua的准确位置，供后续引用
+        package.path = "/usr/lib/lua/5.2/dkjson.lua"
+        #引用dkjson
+        local json = require("dkjson")
+        #获取请求的消息体
+        ngx.req.read_body()
+        #将请求的消息体拿出，存储在data中
+        local data = ngx.req.get_body_data()
+        #解析data为json
+        local obj, pos, err = json.decode(data, 1, nil)
+        #有错误
+        if err then
+                ngx.say(err)
+        else
+                #解析出test=dog
+                if obj.test == "dog" then
+                        ngx.say("{\"msg\":\"hello dog\"}")
+                #解析出test=cat
+                elseif obj.test == "cat" then
+                        ngx.say("{\"msg\":\"hello cat\"}")
+                end
+        end
+        }
 }
 ```
