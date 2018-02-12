@@ -7,18 +7,20 @@ http://kernel.ubuntu.com/~kernel-ppa/mainline
 ```text
 http://kernel.ubuntu.com/~kernel-ppa/mainline/v4.15.2/
 ```
-找到amd64对应的仅有三个项的一段：
+找到amd64对应的一段：
 ```text
-Build for arm64 succeeded (see BUILD.LOG.arm64):
-  linux-headers-4.15.2-041502_4.15.2-041502.201802072230_all.deb
-  linux-headers-4.15.2-041502-generic_4.15.2-041502.201802072230_arm64.deb
-  linux-image-4.15.2-041502-generic_4.15.2-041502.201802072230_arm64.deb
+Build for amd64 succeeded (see BUILD.LOG.amd64):
+linux-headers-4.15.2-041502_4.15.2-041502.201802072230_all.deb
+linux-headers-4.15.2-041502-generic_4.15.2-041502.201802072230_amd64.deb
+linux-headers-4.15.2-041502-lowlatency_4.15.2-041502.201802072230_amd64.deb
+linux-image-4.15.2-041502-generic_4.15.2-041502.201802072230_amd64.deb
+linux-image-4.15.2-041502-lowlatency_4.15.2-041502.201802072230_amd64.deb
 ```
 分别执行如下的命令下载最新内核相关的deb包：
 ```shell
 sudo wget http://kernel.ubuntu.com/~kernel-ppa/mainline/v4.15.2/linux-headers-4.15.2-041502_4.15.2-041502.201802072230_all.deb
-sudo wget http://kernel.ubuntu.com/~kernel-ppa/mainline/v4.15.2/linux-headers-4.15.2-041502-generic_4.15.2-041502.201802072230_arm64.deb
-sudo wget http://kernel.ubuntu.com/~kernel-ppa/mainline/v4.15.2/linux-image-4.15.2-041502-generic_4.15.2-041502.201802072230_arm64.deb
+sudo wget http://kernel.ubuntu.com/~kernel-ppa/mainline/v4.15.2/linux-headers-4.15.2-041502-generic_4.15.2-041502.201802072230_amd64.deb
+sudo wget http://kernel.ubuntu.com/~kernel-ppa/mainline/v4.15.2/linux-image-4.15.2-041502-generic_4.15.2-041502.201802072230_amd64.deb
 ```
 在执行如下命令安装最新内核：
 ```shell
