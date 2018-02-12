@@ -27,3 +27,14 @@ sudo wget http://kernel.ubuntu.com/~kernel-ppa/mainline/v4.15.2/linux-image-4.15
 sudo dpkg -i *.deb
 ```
 安装完成后，重启系统，uname -sr查看是否是最新的内核。
+
+# **centos/redhat**
+依次执行以下的命令：
+```shell
+rpm --import https://www.elrepo.org/RPM-GPG-KEY-elrepo.org
+rpm -Uvh http://www.elrepo.org/elrepo-release-7.0-2.el7.elrepo.noarch.rpm
+yum --disablerepo="*" --enablerepo="elrepo-kernel" list available
+yum --enablerepo=elrepo-kernel install kernel-ml
+yum --enablerepo=elrepo-kernel install kernel-ml-devel
+```
+重启之后，执行 uname -sr 检查是否是最新内核。
