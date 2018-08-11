@@ -17,4 +17,6 @@ net.ipv4.conf.all.accept_redirects = 0
 net.ipv4.tcp_window_scaling = 1
 net.ipv4.icmp_echo_ignore_all = 1
 net.ipv4.icmp_echo_ignore_broadcasts = 1
+
+vm.drop_caches = 3
 ```
