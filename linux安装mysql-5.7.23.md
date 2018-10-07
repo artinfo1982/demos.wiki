@@ -10,4 +10,28 @@ mkdir /opt/mysql-data
 4.创建mysql组、用户
 ```shell
 groupadd mysql
+useradd -r -s /sbin/nologin -g mysql mysql -d /opt/mysql
+chown -R mysql.mysql /opt/mysql
+chown -R mysql.mysql /opt/mysql-data
 ```
+5.初始化mysql
+```shell
+/opt/mysql/bin/mysqld --initialize --user=mysql --basedir=/opt/mysql --datadir=/opt/mysql-data
+```
+6.编辑/etc/my.cnf
+```text
+[mysqld]
+port=3306
+user=mysql
+basedir=/opt/mysql
+datadir=/opt/mysql-data
+tmpdir=/tmp
+socket=/tmp/mysql.sock
+lower_case_table_names=1
+character-set-server=utf8
+log-error=/opt/mysql-data/log/mysqld.log
+symbolic-links=0
+[mysql]
+default-character-set=utf8
+```
+7.修改root用户localhost权限
