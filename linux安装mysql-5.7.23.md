@@ -34,4 +34,8 @@ symbolic-links=0
 [mysql]
 default-character-set=utf8
 ```
-7.修改root用户localhost权限
+7.修改root用户localhost权限以及设置密码
+```shell
+/opt/mysql/bin/mysqld_safe --user=mysql --skip-grant-tables --skip-networking &
+/opt/mysql/bin/
+```
