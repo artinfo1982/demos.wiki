@@ -37,5 +37,26 @@ default-character-set=utf8
 7.修改root用户localhost权限以及设置密码
 ```shell
 /opt/mysql/bin/mysqld_safe --user=mysql --skip-grant-tables --skip-networking &
-/opt/mysql/bin/
+/opt/mysql/bin/mysql -u root
+mysql> set global read_only=0;
+mysql> flush privileges;
+mysql> grant all privileges on *.* to 'root'@'localhost' identified by 'Huawei123' with grant option;
+mysql> flush privileges;
+mysql> set global read_only=1;
+mysql> flush privileges;
+mysql> quit
+```
+8.杀掉mysqld_safe进程
+9.后台启动mysqld
+```shell
+nohup /opt/mysql/bin/mysqld > /dev/null &
+```
+10.创建用户、表空间、赋权限
+```shell
+/opt/mysql/bin/mysql -u root -p
+mysql> create user 'cd'@'%' identified by 'huawei';
+mysql> create database if not exists cddb default charset utf8 collate utf8_general_ci;
+mysql> grant all privileges on `cddb`.* to 'cd'@'%' identified by 'huawei';
+mysql> flush privileges;
+mysql> quit
 ```
