@@ -31,6 +31,11 @@ lower_case_table_names=1
 character-set-server=utf8
 log-error=/opt/mysql-data/log/mysqld.log
 symbolic-links=0
+pid-file=/opt/mysql-data/pid/mysqld.pid
+skip-log-bin
+table_open_cache=1024
+thread_cache_size=128
+bulk_insert_buffer_size=32M
 [mysql]
 default-character-set=utf8
 ```
