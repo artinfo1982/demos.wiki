@@ -31,6 +31,7 @@ lower_case_table_names=1
 character-set-server=utf8
 log-error=/opt/mysql-data/log/mysqld.log
 symbolic-links=0
+pid-file=/opt/mysql-data/pid/mysqld.pid
 [mysql]
 default-character-set=utf8
 ```
