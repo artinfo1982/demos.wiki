@@ -39,29 +39,46 @@ bulk_insert_buffer_size=32M
 [mysql]
 default-character-set=utf8
 ```
-7.修改root用户localhost权限以及设置密码
+7.创建两个目录
+```shell
+mkdir /opt/mysql-data/log
+mkdir /opt/mysql-data/pid
+touch /opt/mysql-data/log/mysqld.log
+chown -R mysql.mysql /opt/mysql-data/log
+chown -R mysql.mysql /opt/mysql-data/pid
+```
+8.修改root用户localhost权限以及设置密码
 ```shell
 /opt/mysql/bin/mysqld_safe --user=mysql --skip-grant-tables --skip-networking &
 /opt/mysql/bin/mysql -u root
-mysql> set global read_only=0;
+mysql> use mysql;
+mysql> update user set host = '%' where user = 'root';
 mysql> flush privileges;
-mysql> grant all privileges on *.* to 'root'@'localhost' identified by 'Huawei123' with grant option;
-mysql> flush privileges;
-mysql> set global read_only=1;
+mysql> alter user 'root'@'%' identified by 'Huawei@123';
 mysql> flush privileges;
 mysql> quit
 ```
-8.杀掉mysqld_safe进程
-9.后台启动mysqld
+9.杀掉mysqld_safe进程
+10.后台启动mysqld
 ```shell
 nohup /opt/mysql/bin/mysqld > /dev/null &
 ```
-10.创建用户、表空间、赋权限
+11.创建用户、表空间、赋权限
 ```shell
 /opt/mysql/bin/mysql -u root -p
-mysql> create user 'cd'@'%' identified by 'huawei';
+mysql> create user 'cd'@'%' identified with mysql_native_password by 'huawei';
 mysql> create database if not exists cddb default charset utf8 collate utf8_general_ci;
-mysql> grant all privileges on `cddb`.* to 'cd'@'%' identified by 'huawei';
+mysql> grant all privileges on `cddb`.* to 'cd'@'%' with grant option;
+mysql> flush privileges;
+mysql> quit
+```
+12.放大针对同一个IP在一段时间内连接错误的最大次数限制
+如果程序在短时间内不断重连，达到最大次数限制后，就会报如下的错误：
+Host 'xx.xx.xx.xx' is blocked because of many connection errors; unblock with 'mysqladmin flush-hosts'
+【解决方案】
+使用root登录mysql
+```text
+mysql> set global max_connect_errors=10000;
 mysql> flush privileges;
 mysql> quit
 ```
