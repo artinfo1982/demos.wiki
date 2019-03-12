@@ -32,7 +32,7 @@ sudo apt install libgflags-dev libgoogle-glog-dev
 DEFINE_string(host, "127.0.0.1", "host");
 DEFINE_int32(port, 12306, "port");
 
-int main()
+int main(int argc, char **argv)
 {
   gflags::ParseCommandLineFlags(&argc, &argv, true);
   std::cout << "host: " << FLAGS_host << ", port: " << FLAGS_port << std::endl;
@@ -62,7 +62,6 @@ DEFINE_int32(port, 12306, "port""111""222");
 FLAGS_port++;
 std::cout << "new port: " << FLAGS_port << std::endl;
 ```
-
 2. 支持的类型
 ```text
 DEFINE_bool
@@ -72,3 +71,68 @@ DEFINE_uint64
 DEFINE_double
 DEFINE_string
 ```
+3. 多文件定义、访问gflags变量   
+建议在.cc或者.cpp文件中定义gflags变量，DEFINE_string(a, "aa", "bb")，然后在对应的.h或者.hpp文件中声明该变量DECLARE_string(a)，然后在其他需要使用该变量的.c或者.cpp文件中#include "xx.h"。   
+flags.h
+```C++
+#ifndef __FLAGS_H__
+#define __FLAGS_H__
+
+#include <gflags/gflags.h>
+
+DECLARE_string(a);
+
+#endif
+```
+flags.cpp
+```C++
+#include "flags.h"
+
+DEFINE_string(a, "aa", "bb");
+```
+test.cpp
+```C++
+#include <iostream>
+#include "flags.h"
+
+int main(int argc, char **argv)
+{
+  gflags::ParseCommandLineFlags(&argc, &argv, true);
+  std::cout << "a: " << FLAGS_a << std::endl;
+  return 0;
+}
+```
+编译：
+```shell
+g++ test.cpp flags.h flags.cpp -o test -lgflags
+```
+运行：
+```shell
+./test -a "123"
+```
+4. 参数校验   
+我们希望在main函数刚开始执行时，就对参数进行检查，定义static检查函数，在main刚开始运行时，就注册检查函数。例如：
+```C++
+#include <iostream>
+#include <gflags/gflags.h>
+
+static bool ValidatePort(const char* flagname, int32_t value)
+{
+  if (value > 1024 && value < 65536)
+    return true;
+  else
+    return false;
+}
+
+DEFINE_int32(port, 10000, "port");
+
+static const bool port_checker = gflags::RegisterFlagValidator(&FLAGS_port, &ValidatePort);
+
+int main(int argc, char **argv)
+{
+  gflags::ParseCommandLineFlags(&argc, &argv, true);
+  std::cout << "port: " << FLAGS_port << std::endl;
+  return 0;
+}
+```
+5. 过多的参数，需要使用文件flagfile
