@@ -27,4 +27,8 @@ net.unix.max_dgram_qlen = 1024
 net.ipv4.icmp_echo_ignore_all = 1
 net.ipv4.icmp_echo_ignore_broadcasts = 1
 vm.drop_caches = 3
+vm.swappiness = 10
+vm.dirty_ratio = 80
+vm.dirty_background_ratio = 5
+vm.dirty_expire_centisecs = 12000
 ```
