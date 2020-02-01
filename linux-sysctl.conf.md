@@ -32,3 +32,8 @@ vm.dirty_ratio = 80
 vm.dirty_background_ratio = 5
 vm.dirty_expire_centisecs = 12000
 ```
+
+可以在root的crontab中添加：
+```shell
+*/10 * * * * echo 3 > /proc/sys/vm/drop_caches
+```
